@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remindly — Your Life, In Sync</title>
+<style>
+:root{--bg:#f5f6fb;--panel:#fff;--ink:#20243a;--muted:#81879d;--line:#e9ebf3;--purple:#6957e8;--purple2:#8b7cf6;--soft:#f0edff;--teal:#dff7f2;--shadow:0 14px 40px rgba(38,35,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:#fff;border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#7968f2,#4f43c8);display:grid;place-items:center;color:white;font-size:21px;font-weight:800;box-shadow:0 7px 18px #6957e844}.brand strong{font-size:21px;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px;margin-top:1px}
+.nav-label{font-size:10px;color:#a0a4b5;letter-spacing:1.5px;font-weight:800;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#737990;padding:12px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:var(--soft);color:var(--purple)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;background:#f7f5ff;border:1px solid #eeeaff;padding:16px;border-radius:16px}.side-bottom b{font-size:13px}.side-bottom p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+main{padding:30px 36px 45px;min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.topbar h1{font-size:27px;letter-spacing:-1px;margin:5px 0 0}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 13px;color:#555b70;font-weight:700}.avatar{width:38px;height:38px;border-radius:50%;background:#e8e4ff;color:var(--purple);display:grid;place-items:center;font-weight:800}
+.hero{background:linear-gradient(110deg,#6151dc,#8978f5);color:#fff;border-radius:21px;padding:23px 27px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 14px 30px #6957e82b;margin-bottom:22px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff2b;border-radius:50%;right:10%;top:-115px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 55px #ffffff0a}.hero h2{font-size:21px;margin:0 0 6px;letter-spacing:-.5px}.hero p{margin:0;color:#e8e4ff;font-size:13px}.hero .quote{font-size:34px;opacity:.8;margin-right:12px;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.stat-icon{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--purple)}.stat strong{display:block;font-size:27px;margin-top:8px;letter-spacing:-1px}
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.panel-head h3{margin:0;font-size:16px;letter-spacing:-.3px}.month-controls{display:flex;align-items:center;gap:10px}.month-controls b{font-size:13px;min-width:115px;text-align:center}.arrow{border:1px solid var(--line);background:white;width:29px;height:29px;border-radius:9px;color:#656b80}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekdays div{text-align:center;color:#a0a5b5;font-size:10px;font-weight:800;padding:8px 0}.day{min-height:65px;border:1px solid transparent;border-radius:11px;padding:7px 5px;text-align:center;background:#fff;color:#53596f;font-size:12px;position:relative}.day:hover{background:#f8f7ff;border-color:#e8e4ff}.day.muted{color:#c5c8d2}.day.today{background:var(--soft);color:var(--purple);font-weight:800}.day.selected{border-color:var(--purple);background:#f8f6ff}.day .dot{width:5px;height:5px;border-radius:50%;background:#f29b63;display:block;margin:5px auto 0}.day .dot.multi{background:#56b9a8}.cal-legend{display:flex;gap:15px;margin-top:14px;color:var(--muted);font-size:10px}.legend-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:#f29b63}.legend-dot.green{background:#56b9a8}
+.right-col{display:grid;gap:17px}.add-btn{border:0;background:var(--purple);color:white;border-radius:10px;padding:10px 13px;font-weight:700;font-size:12px;box-shadow:0 6px 15px #6957e833}.add-btn:hover{background:#5544d1}
+.event-list{display:grid;gap:10px}.event{display:flex;gap:11px;align-items:flex-start;padding:11px;border:1px solid #f0f1f6;border-radius:12px}.event-time{background:#f2efff;color:var(--purple);border-radius:9px;padding:8px 7px;font-size:10px;font-weight:800;min-width:53px;text-align:center}.event-info{flex:1;min-width:0}.event-info b{font-size:12px;display:block;overflow-wrap:anywhere}.event-info small{color:var(--muted);font-size:10px;display:block;margin-top:4px}.event-actions{display:flex;gap:4px}.tiny{border:0;background:transparent;color:#9298aa;padding:3px;font-size:13px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:20px 5px}
+.quote-card{background:#f7f5ff;border:1px solid #eeebff;border-radius:16px;padding:17px}.quote-card .qmark{font-size:23px;color:var(--purple)}.quote-card p{font-size:13px;line-height:1.6;font-weight:650;margin:5px 0 10px}.quote-card small{font-size:10px;color:var(--muted)}
+.modal-backdrop{position:fixed;inset:0;background:#17152b70;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(440px,100%);background:#fff;border-radius:20px;padding:23px;box-shadow:0 25px 70px #11132b44}.modal h2{font-size:19px;margin:0 0 18px}.form-grid{display:grid;gap:12px}.field label{display:block;font-size:11px;color:#747a8e;font-weight:750;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--ink);outline:none;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6957e815}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cancel{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;color:#666d80;font-weight:700}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#24243a;color:white;padding:11px 17px;border-radius:12px;font-size:12px;display:none;z-index:20;box-shadow:var(--shadow)}
+@media(max-width:900px){.app{grid-template-columns:75px 1fr}.sidebar{padding:24px 10px;align-items:center}.brand{padding:0}.brand div:last-child,.nav-label,.nav button span:not(.ico),.side-bottom{display:none}.nav{width:100%}.nav button{justify-content:center;padding:12px}.nav .ico{font-size:19px}.content{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.app{display:block}.sidebar{position:sticky;top:0;z-index:5;height:62px;padding:9px 14px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;justify-content:space-between;align-items:center}.brand div:last-child{display:block}.brand strong{font-size:18px}.brand small{display:none}.logo{width:35px;height:35px}.sidebar>div:nth-child(2){display:flex;flex:1;justify-content:flex-end}.nav{display:flex;gap:3px;width:auto}.nav button{padding:9px}.nav button:nth-child(n+4){display:none}.nav .ico{font-size:17px}main{padding:21px 14px 35px}.topbar{align-items:flex-start}.topbar h1{font-size:23px}.eyebrow{font-size:9px}.top-actions{gap:6px}.pill{padding:8px;font-size:11px}.avatar{width:34px;height:34px}.hero{padding:19px;border-radius:17px}.hero h2{font-size:17px}.hero p{font-size:11px;max-width:250px}.hero .quote{font-size:25px}.stats{gap:8px}.stat{padding:12px}.stat-top{font-size:10px}.stat-icon{width:25px;height:25px}.stat strong{font-size:23px}.content{gap:13px}.panel{padding:15px}.right-col{grid-template-columns:1fr}.day{min-height:54px;font-size:11px;padding:6px 2px}.weekdays div{font-size:9px}.month-controls b{min-width:95px;font-size:12px}.day .dot{margin-top:4px}.form-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">R</div><div><strong>Remindly</strong><small>YOUR LIFE, IN SYNC</small></div></div>
+  <div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" type="button"><span class="ico">▦</span><span data-en="Overview" data-ta="கண்ணோட்டம்">Overview</span></button>
+      <button type="button" id="navCalendar"><span class="ico">▣</span><span data-en="Calendar" data-ta="நாட்காட்டி">Calendar</span></button>
+      <button type="button" id="navReminders"><span class="ico">♧</span><span data-en="Reminders" data-ta="நினைவூட்டல்கள்">Reminders</span></button>
+      <button type="button"><span class="ico">✧</span><span data-en="My interests" data-ta="என் விருப்பங்கள்">My interests</span></button>
+    </nav>
+  </div>
+  <div class="side-bottom"><b data-en="A little reminder" data-ta="ஒரு சிறிய நினைவூட்டல்">A little reminder</b><p data-en="Small steps every day lead to big changes." data-ta="ஒவ்வொரு நாளும் சிறிய முயற்சிகள் பெரிய மாற்றங்களை உருவாக்கும்.">Small steps every day lead to big changes.</p></div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow" data-en="THURSDAY, NOVEMBER 26" data-ta="வியாழன், நவம்பர் 26">THURSDAY, NOVEMBER 26</div><h1 data-en="Your day, organised." data-ta="உங்கள் நாள், ஒழுங்காக.">Your day, organised.</h1></div>
+    <div class="top-actions"><button class="pill" id="langBtn" type="button">தமிழ்</button><div class="avatar">Y</div></div>
+  </header>
+  <section class="hero"><div><h2 data-en="Make room for what matters." data-ta="முக்கியமானவற்றுக்கு நேரம் ஒதுக்குங்கள்.">Make room for what matters.</h2><p data-en="Your plans, important dates and little moments — all in one place." data-ta="உங்கள் திட்டங்கள், முக்கியமான தேதிகள் மற்றும் சிறிய தருணங்கள் — அனைத்தும் ஒரே இடத்தில்.">Your plans, important dates and little moments — all in one place.</p></div><div class="quote">✦</div></section>
+  <section class="stats">
+    <div class="stat"><div class="stat-top"><span data-en="Total reminders" data-ta="மொத்த நினைவூட்டல்கள்">Total reminders</span><span class="stat-icon">♧</span></div><strong id="totalCount">0</strong></div>
+    <div class="stat"><div class="stat-top"><span data-en="Upcoming" data-ta="வரவிருப்பவை">Upcoming</span><span class="stat-icon">◷</span></div><strong id="upcomingCount">0</strong></div>
+    <div class="stat"><div class="stat-top"><span data-en="Completed" data-ta="முடிக்கப்பட்டவை">Completed</span><span class="stat-icon">✓</span></div><strong id="doneCount">0</strong></div>
+  </section>
+  <section class="content">
+    <div class="panel" id="calendarPanel">
+      <div class="panel-head"><h3 data-en="Your calendar" data-ta="உங்கள் நாட்காட்டி">Your calendar</h3><div class="month-controls"><button class="arrow" id="prevMonth" aria-label="Previous month">‹</button><b id="monthLabel"></b><button class="arrow" id="nextMonth" aria-label="Next month">›</button></div></div>
+      <div class="weekdays" id="weekdays"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
+      <div class="calendar" id="calendar"></div>
+      <div class="cal-legend"><span><i class="legend-dot"></i><span data-en="Personal event" data-ta="தனிப்பட்ட நிகழ்வு">Personal event</span></span><span><i class="legend-dot green"></i><span data-en="Study / work" data-ta="படிப்பு / வேலை">Study / work</span></span></div>
+    </div>
+    <div class="right-col">
+      <div class="panel">
+        <div class="panel-head"><h3 data-en="Upcoming reminders" data-ta="வரவிருக்கும் நினைவூட்டல்கள்">Upcoming reminders</h3><button class="add-btn" id="openModal">+ <span data-en="Add new" data-ta="புதிதாகச் சேர்">Add new</span></button></div>
+        <div class="event-list" id="eventList"></div>
+      </div>
+      <div class="quote-card"><div class="qmark">“</div><p id="dailyQuote">Great things are done by a series of small things brought together.</p><small id="quoteAuthor">— Vincent van Gogh</small></div>
+    </div>
+  </section>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2 data-en="Create a reminder" data-ta="நினைவூட்டலை உருவாக்கவும்">Create a reminder</h2>
+    <form id="reminderForm">
+      <div class="form-grid">
+        <div class="field"><label for="title" data-en="WHAT DO YOU WANT TO REMEMBER?" data-ta="எதை நினைவில் வைத்திருக்க வேண்டும்?">WHAT DO YOU WANT TO REMEMBER?</label><input id="title" required maxlength="80" placeholder="e.g. Mathematics exam"></div>
+        <div class="form-row">
+          <div class="field"><label for="date" data-en="DATE" data-ta="தேதி">DATE</label><input id="date" type="date" required></div>
+          <div class="field"><label for="time" data-en="TIME" data-ta="நேரம்">TIME</label><input id="time" type="time" value="09:00" required></div>
+        </div>
+        <div class="field"><label for="category" data-en="CATEGORY" data-ta="வகை">CATEGORY</label><select id="category"><option value="Personal">Personal</option><option value="Study">Study</option><option value="Work">Work</option><option value="Family">Family</option><option value="Travel">Travel</option></select></div>
+        <div class="field"><label for="notes" data-en="NOTES (OPTIONAL)" data-ta="குறிப்புகள் (விருப்பம்)">NOTES (OPTIONAL)</label><textarea id="notes" rows="2" placeholder="Add a little detail..."></textarea></div>
+      </div>
+      <div class="modal-actions"><button class="cancel" type="button" id="closeModal" data-en="Cancel" data-ta="ரத்து">Cancel</button><button class="add-btn" type="submit" data-en="Save reminder" data-ta="சேமி">Save reminder</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let reminders=JSON.parse(localStorage.getItem('remindly-reminders')||'[]');
+let viewDate=new Date(); viewDate.setDate(1);
+let selectedDate=new Date().toISOString().slice(0,10);
+let tamil=false;
+const today=new Date();
+const quotes=[
+ ['Great things are done by a series of small things brought together.','Vincent van Gogh','சிறிய செயல்களின் தொடர்ச்சியே பெரிய சாதனைகளை உருவாக்குகிறது.'],
+ ['The secret of getting ahead is getting started.','Mark Twain','முன்னேறுவதற்கான ரகசியம், தொடங்குவதுதான்.'],
+ ['உங்கள் கனவுகளை நோக்கி நம்பிக்கையுடன் செல்லுங்கள்.','Daily inspiration','Move confidently towards your dreams.']
+];
+function tr(en,ta){return tamil?ta:en}
+function save(){localStorage.setItem('remindly-reminders',JSON.stringify(reminders));render()}
+function fmtDate(s){return new Date(s+'T00:00:00').toLocaleDateString(tamil?'ta-IN':'en-IN',{day:'numeric',month:'short'})}
+function renderCalendar(){
+ const year=viewDate.getFullYear(),month=viewDate.getMonth();
+ $('monthLabel').textContent=viewDate.toLocaleDateString(tamil?'ta-IN':'en-US',{month:'long',year:'numeric'});
+ const first=new Date(year,month,1),start=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),prevDays=new Date(year,month,0).getDate();
+ const cells=[];
+ for(let i=0;i<42;i++){
+  let d,other=false;
+  if(i<start){d=new Date(year,month-1,prevDays-start+i+1);other=true}
+  else if(i>=start+days){d=new Date(year,month+1,i-start-days+1);other=true}
+  else d=new Date(year,month,i-start+1);
+  const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const has=reminders.some(r=>r.date===key),hasStudy=reminders.some(r=>r.date===key&&['Study','Work'].includes(r.category));
+  cells.push(`<button class="day ${other?'muted':''} ${key===new Date().toISOString().slice(0,10)?'today':''} ${key===selectedDate?'selected':''}" data-date="${key}">${d.getDate()}${has?`<i class="dot ${hasStudy?'multi':''}"></i>`:''}</button>`);
+ }
+ $('calendar').innerHTML=cells.join('');
+ $('calendar').querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{selectedDate=b.dataset.date;renderCalendar();renderEvents()}));
+}
+function renderEvents(){
+ const list=reminders.filter(r=>r.date===selectedDate).sort((a,b)=>a.time.localeCompare(b.time));
+ $('eventList').innerHTML=list.length?list.map(r=>`<div class="event"><div class="event-time">${r.time}</div><div class="event-info"><b>${escapeHtml(r.title)}</b><small>${tr(r.category,({Personal:'தனிப்பட்டது',Study:'படிப்பு',Work:'வேலை',Family:'குடும்பம்',Travel:'பயணம்'})[r.category]||r.category)} · ${fmtDate(r.date)}</small>${r.notes?`<small>${escapeHtml(r.notes)}</small>`:''}</div><div class="event-actions"><button class="tiny" title="Complete" onclick="completeReminder('${r.id}')">✓</button><button class="tiny" title="Delete" onclick="deleteReminder('${r.id}')">×</button></div></div>`).join(''):`<div class="empty">${tr('Nothing planned for this day yet. Add a reminder to get started.','இந்த நாளுக்கு எதுவும் திட்டமிடப்படவில்லை. புதிய நினைவூட்டலைச் சேர்க்கவும்.')}</div>`;
+ const now=new Date(),future=reminders.filter(r=>new Date(r.date+'T'+r.time)>=now);
+ $('totalCount').textContent=reminders.length;$('upcomingCount').textContent=future.length;$('doneCount').textContent=reminders.filter(r=>r.done).length;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){renderCalendar();renderEvents()}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2400)}
+function completeReminder(id){const r=reminders.find(x=>x.id===id);if(r){r.done=!r.done;save();toast(r.done?'Marked as completed':'Marked as upcoming')}}
+function deleteReminder(id){if(confirm('Delete this reminder?')){reminders=reminders.filter(x=>x.id!==id);save();toast('Reminder deleted')}}
+function openModal(){$('date').value=selectedDate;$('modalBackdrop').classList.add('show');$('title').focus()}
+function closeModal(){$('modalBackdrop').classList.remove('show')}
+$('openModal').addEventListener('click',openModal);$('closeModal').addEventListener('click',closeModal);
+$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
+$('reminderForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ reminders.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:$('title').value.trim(),date:$('date').value,time:$('time').value,category:$('category').value,notes:$('notes').value.trim(),done:false,notified:false});
+ selectedDate=$('date').value;save();closeModal();$('reminderForm').reset();$('time').value='09:00';toast(tr('Reminder saved on this device','நினைவூட்டல் இந்தச் சாதனத்தில் சேமிக்கப்பட்டது'));
+});
+$('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+$('navCalendar').onclick=()=>{$('calendarPanel').scrollIntoView({behavior:'smooth'})};
+$('navReminders').onclick=()=>{$('eventList').scrollIntoView({behavior:'smooth'})};
+$('langBtn').onclick=()=>{
+ tamil=!tamil;$('langBtn').textContent=tamil?'English':'தமிழ்';
+ document.querySelectorAll('[data-en]').forEach(el=>el.textContent=tr(el.dataset.en,el.dataset.ta));
+ $('weekdays').innerHTML=(tamil?['தி','செ','பு','வி','வெ','ச','ஞா']:['MON','TUE','WED','THU','FRI','SAT','SUN']).map(x=>`<div>${x}</div>`).join('');
+ const q=quotes[new Date().getDate()%quotes.length];$('dailyQuote').textContent=tamil?q[2]:q[0];$('quoteAuthor').textContent='— '+q[1];render();
+};
+const q=quotes[today.getDate()%quotes.length];$('dailyQuote').textContent=q[0];$('quoteAuthor').textContent='— '+q[1];
+$('date').min='2000-01-01';
+render();
+// Demo notifications: this page must remain open. Production push notifications need a backend/service worker.
+if('Notification'in window && Notification.permission==='default'){/* permission is requested only after the user opts in in a later version */}
+setInterval(()=>{
+ if(!('Notification'in window)||Notification.permission!=='granted')return;
+ const now=new Date();
+ reminders.forEach(r=>{
+  const due=new Date(r.date+'T'+r.time);
+  if(!r.done&&!r.notified&&due<=now&&due>new Date(now.getTime()-60000)){
+   new Notification('Remindly: '+r.title,{body:r.notes||'Your reminder is due now.'});
+   r.notified=true;localStorage.setItem('remindly-reminders',JSON.stringify(reminders));
+  }
+ });
+},30000);
+</script>
+</body>
+</html>
